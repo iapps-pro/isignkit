@@ -1,6 +1,7 @@
 use super::{CryptKeys, GboxLink};
 use crate::{
-    error::GboxError, serde_support::chrono_string_seconds, unit_false::False, unit_true::True,
+    error::GboxError,
+    ext::{serde::chrono_string_seconds, unit_false::False, unit_true::True},
 };
 use base64::{Engine, prelude::BASE64_STANDARD};
 use chrono::{DateTime, Utc};

@@ -1,5 +1,8 @@
 use super::AltStoreColor;
-use crate::{serde_support::chrono_iso8601, sidestore};
+use crate::{
+    ext::{OptionStr, serde::chrono_iso8601},
+    sidestore,
+};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use url::Url;
@@ -42,7 +45,7 @@ pub struct NewsItem {
     /// The bundle identifier of an associated app. This will make the app's info banner
     /// appear below the News item, which will open the app's Store page when tapped.
     #[serde(rename = "appID")]
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub app_id: Option<String>,
 }
 

@@ -3,7 +3,7 @@ mod news;
 
 pub use self::{application::*, news::NewsItem};
 use super::{altstore, gbox};
-use crate::altstore::AltStoreColor;
+use crate::{altstore::AltStoreColor, ext::OptionStr};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use url::Url;
@@ -16,13 +16,13 @@ pub struct Repository {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub version: Option<i64>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub subtitle: Option<String>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
     pub website: Option<Url>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub description: Option<String>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -51,7 +51,7 @@ pub struct Repository {
     pub featured_apps: Option<Vec<String>>,
 
     #[serde(rename = "identifier")]
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub group_id: Option<String>,
 }
 

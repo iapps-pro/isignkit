@@ -1,5 +1,5 @@
 use crate::altstore::{self, AltStoreColor};
-use crate::serde_support::chrono_iso8601;
+use crate::ext::serde::chrono_iso8601;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use url::Url;

@@ -1,9 +1,11 @@
 use super::{AltStoreColor, OptionalPermissions};
 use crate::{
     error::ConversionError,
-    gbox,
-    serde_support::{chrono_iso8601, de_optional},
-    sidestore,
+    ext::{
+        OptionStr,
+        serde::{chrono_iso8601, de_optional},
+    },
+    gbox, sidestore,
 };
 use chrono::{DateTime, Utc};
 pub use codes_iso_4217::CurrencyCode;
@@ -23,14 +25,14 @@ pub struct Application {
     pub bundle_identifier: String,
 
     /// The "Apple ID" of your notarized app.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub marketplace_id: Option<String>,
 
     /// The name of the developer or developers as it will appear on the store page.
     pub developer_name: String,
 
     /// A short, one-sentence description of the app that will appear in the Browse tab.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub subtitle: Option<String>,
 
     /// A full-length description of your app.
@@ -98,12 +100,12 @@ pub struct Version {
 
     /// App's build number (`CFBundleVersion`).
     /// It is case sensitive and should match exactly what is in the Info.plist.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub build_version: Option<String>,
 
     /// The full version displayed to users on your app's store page and throughout the UI.
     /// This can be anything you want and does not need to match version or buildVersion.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub marketing_version: Option<String>,
 
     /// The release date for this version.
@@ -111,7 +113,7 @@ pub struct Version {
     pub date: DateTime<Utc>,
 
     /// A description of what's new in this version.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub localized_description: Option<String>,
 
     /// The URL of the uploaded .ipa file.
@@ -120,7 +122,7 @@ pub struct Version {
 
     pub size: u64,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub sha256: Option<String>,
 
     /// If you are unable to preserve an ADP's directory structure as-is,
@@ -136,7 +138,7 @@ pub struct Version {
 
     /// The maximum iOS version supported by this release (inclusive).
     /// `AltStore` will hide any updates that are not supported by the user's device.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub maxos_version: Option<String>,
 }
 
@@ -221,7 +223,10 @@ pub enum VersionAsset {
         #[serde(rename = "versionDate", with = "chrono_iso8601")]
         date: DateTime<Utc>,
 
-        #[serde(rename = "versionDescription", skip_serializing_if = "Option::is_none")]
+        #[serde(
+            rename = "versionDescription",
+            skip_serializing_if = "OptionStr::is_empty"
+        )]
         description: Option<String>,
 
         #[serde(rename = "downloadURL")]

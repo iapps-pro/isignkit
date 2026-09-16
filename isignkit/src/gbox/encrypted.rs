@@ -5,7 +5,7 @@ use super::{
     gbox_link::{GboxLink, OptionalGboxLink},
     unencrypted::{self, Item as UItem, RepoInfo},
 };
-use crate::{error::GboxError, unit_number::UnsignedNumber};
+use crate::{error::GboxError, ext::unit_number::UnsignedNumber};
 use base64::{Engine, prelude::BASE64_STANDARD};
 use rncryptor::v3::decrypt as rndecrypt;
 #[cfg(feature = "schema")]

@@ -3,8 +3,11 @@ use crate::altstore::{
 };
 use crate::{
     error::ConversionError,
+    ext::{
+        OptionStr,
+        serde::{chrono_iso8601, de_optional},
+    },
     gbox,
-    serde_support::{chrono_iso8601, de_optional},
 };
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -26,7 +29,7 @@ pub struct Application {
     #[serde(rename = "iconURL")]
     pub icon_url: Url,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub subtitle: Option<String>,
 
     #[serde(rename = "marketplaceID")]
@@ -107,13 +110,13 @@ pub struct ReleaseTrack {
 pub struct Version {
     pub version: String,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub build_version: Option<String>,
 
     #[serde(with = "chrono_iso8601")]
     pub date: DateTime<Utc>,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub localized_description: Option<String>,
 
     #[serde(rename = "downloadURL")]
@@ -121,15 +124,15 @@ pub struct Version {
 
     pub size: u64,
 
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub sha256: Option<String>,
 
     #[serde(rename = "minOSVersion")]
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub minos_version: Option<String>,
 
     #[serde(rename = "maxOSVersion")]
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(skip_serializing_if = "OptionStr::is_empty")]
     pub maxos_version: Option<String>,
 }
 
@@ -149,7 +152,7 @@ pub enum DownloadAsset {
         date: DateTime<Utc>,
 
         #[serde(rename = "versionDescription")]
-        #[serde(skip_serializing_if = "Option::is_none")]
+        #[serde(skip_serializing_if = "OptionStr::is_empty")]
         description: Option<String>,
 
         #[serde(rename = "downloadURL")]

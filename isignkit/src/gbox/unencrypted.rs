@@ -7,7 +7,7 @@ use super::{
     links_map::LinksMap,
 };
 use crate::{
-    altstore, error::ConversionError, error::GboxError, sidestore, unit_number::UnsignedNumber,
+    altstore, error::ConversionError, error::GboxError, ext::unit_number::UnsignedNumber, sidestore,
 };
 use base64::{Engine, prelude::BASE64_STANDARD};
 #[cfg(feature = "schema")]
