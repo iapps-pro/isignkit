@@ -1,4 +1,4 @@
-use crate::altstore::{self, AltStoreColor};
+use crate::altstore::{self, Color};
 use crate::ext::serde::chrono_iso8601;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -17,7 +17,7 @@ pub struct NewsItem {
     pub caption: String,
 
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tint_color: Option<AltStoreColor>,
+    pub tint_color: Option<Color>,
 
     #[serde(rename = "imageURL")]
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -3,7 +3,7 @@ mod color;
 mod news;
 mod permissions;
 
-pub use self::{application::*, color::AltStoreColor, news::NewsItem, permissions::*};
+pub use self::{application::*, color::Color, news::NewsItem, permissions::*};
 use super::{gbox, sidestore};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -49,7 +49,7 @@ pub struct Repository {
 
     /// A color that will be used to theme the source's About page.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tint_color: Option<AltStoreColor>,
+    pub tint_color: Option<Color>,
 
     /// An ordered list of app bundleIdentifier's you want featured on the source's About page.
     #[serde(skip_serializing_if = "Option::is_none")]

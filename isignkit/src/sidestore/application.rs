@@ -1,6 +1,4 @@
-use crate::altstore::{
-    self, AltStoreColor, Category, OptionalPermissions, Patreon, ScreenshotAsset,
-};
+use crate::altstore::{self, Category, Color, OptionalPermissions, Patreon, ScreenshotAsset};
 use crate::{
     error::ConversionError,
     ext::{
@@ -37,7 +35,7 @@ pub struct Application {
     pub marketplace_id: Option<String>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tint_color: Option<AltStoreColor>,
+    pub tint_color: Option<Color>,
 
     #[serde(
         skip_serializing_if = "Option::is_none",

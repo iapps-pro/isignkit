@@ -1,4 +1,4 @@
-use super::{AltStoreColor, OptionalPermissions};
+use super::{Color, OptionalPermissions};
 use crate::{
     error::ConversionError,
     ext::{
@@ -44,7 +44,7 @@ pub struct Application {
 
     /// The color used to theme your app's store page.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tint_color: Option<AltStoreColor>,
+    pub tint_color: Option<Color>,
 
     /// The store category best representing your app.
     #[serde(

@@ -1,4 +1,4 @@
-use super::AltStoreColor;
+use super::Color;
 use crate::{
     ext::{OptionStr, serde::chrono_iso8601},
     sidestore,
@@ -25,7 +25,7 @@ pub struct NewsItem {
 
     /// The background color for the News item.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tint_color: Option<AltStoreColor>,
+    pub tint_color: Option<Color>,
 
     /// A link to the image you want featured with your News item.
     #[serde(rename = "imageURL")]

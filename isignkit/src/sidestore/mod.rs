@@ -3,7 +3,7 @@ mod news;
 
 pub use self::{application::*, news::NewsItem};
 use super::{altstore, gbox};
-use crate::{altstore::AltStoreColor, ext::OptionStr};
+use crate::{altstore::Color, ext::OptionStr};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use url::Url;
@@ -36,7 +36,7 @@ pub struct Repository {
     pub patreon_url: Option<Url>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub tint_color: Option<AltStoreColor>,
+    pub tint_color: Option<Color>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
     pub user_info: Option<HashMap<String, String>>,
