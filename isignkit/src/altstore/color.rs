@@ -7,7 +7,7 @@ use std::{
 
 #[derive(Copy, Clone, Eq, PartialEq)]
 #[repr(transparent)]
-pub struct Color(u32);
+pub struct Color(pub u32);
 
 impl FromStr for Color {
     type Err = AltstoreError;
@@ -34,7 +34,14 @@ impl Display for Color {
         if f.alternate() {
             write!(f, "#")?;
         }
-        write!(f, "{:x}", self.0)
+
+        let width = match self.0 {
+            0..=0xFF => 3,
+            0x100..=0xFFF_FFF => 6,
+            _ => 8,
+        };
+
+        write!(f, "{:0width$x}", self.0)
     }
 }
 
@@ -125,5 +132,14 @@ mod tests {
 
         let json = "{\"color\": \"#123456\"}";
         assert!(from_str::<HashMap<String, Color>>(json).is_ok());
+    }
+
+    #[test]
+    fn test_formatting() {
+        assert_eq!(Color(0).to_string(), "000");
+        assert_eq!(Color(1).to_string(), "001");
+        assert_eq!(Color(0x0a1).to_string(), "0a1");
+        assert_eq!(Color(0x0a0b1c).to_string(), "0a0b1c");
+        assert_eq!(Color(0x0a0b1cff).to_string(), "0a0b1cff");
     }
 }
