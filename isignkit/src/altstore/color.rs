@@ -72,7 +72,6 @@ impl<'de> Deserialize<'de> for Color {
             where
                 E: de::Error,
             {
-                eprintln!("serde got {v:?}");
                 Color::from_str(v).map_err(|err| de::Error::custom(err.to_string()))
             }
         }
