@@ -121,11 +121,11 @@ impl AnyRepository {
         match self {
             Self::Altstore(repo) => {
                 let apps = repo.apps.as_ref();
-                apps.map(Vec::len).unwrap_or_default()
+                apps.map_or_default(Vec::len)
             }
             Self::Sidestore(repo) => {
                 let apps = repo.apps.as_ref();
-                apps.map(Vec::len).unwrap_or_default()
+                apps.map_or_default(Vec::len)
             }
             Self::Gbox(gbox::GboxRepo::Plain(repo)) => repo.applications.len(),
             Self::Gbox(gbox::GboxRepo::Encrypted(_)) => 0,
