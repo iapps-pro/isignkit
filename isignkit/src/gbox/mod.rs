@@ -48,7 +48,9 @@ impl GboxRepo {
         let repo = serde_json::from_value(object)?;
         Ok(repo)
     }
+}
 
+impl GboxRepo {
     #[must_use]
     pub fn is_encrypted(&self) -> bool {
         matches!(self, Self::Encrypted(_))
